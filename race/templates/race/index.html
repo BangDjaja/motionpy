@@ -1,0 +1,384 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ event.name }} {{ event.edition }} — {{ event.city }}{% endblock %}
+{% block meta_description %}{{ event.subheadline }}{% endblock %}
+
+{% block header %}
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#main" class="nav__brand" data-cursor="Home">
+      <span class="nav__pulse"></span>
+      <span class="nav__brandtext">PULSE<em>/{{ event.edition }}</em></span>
+    </a>
+
+    <nav class="nav__links" aria-label="Navigasi utama">
+      <a href="#kategori" data-nav>Kategori</a>
+      <a href="#rute" data-nav>Rute</a>
+      <a href="#atlet" data-nav>Atlet</a>
+      <a href="#agenda" data-nav>Agenda</a>
+    </nav>
+
+    <a href="#daftar" class="btn btn--sm btn--solid" data-nav data-cursor="Go">
+      <span>Daftar</span>
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+
+    <button class="nav__burger" id="navBurger" aria-label="Buka menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu__list">
+    <a href="#kategori" data-nav><span>Kategori</span></a>
+    <a href="#rute" data-nav><span>Rute</span></a>
+    <a href="#atlet" data-nav><span>Atlet</span></a>
+    <a href="#agenda" data-nav><span>Agenda</span></a>
+    <a href="#daftar" data-nav><span>Daftar</span></a>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__grid" data-parallax="0.12"></div>
+    <div class="hero__glow hero__glow--a" data-parallax="0.30"></div>
+    <div class="hero__glow hero__glow--b" data-parallax="0.18"></div>
+    <svg class="hero__stride" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" data-parallax="0.06">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5">
+        <path class="stride-line" d="M-100 640 C 260 560, 420 700, 760 600 S 1240 520, 1540 610"/>
+        <path class="stride-line" d="M-100 700 C 300 620, 500 760, 820 660 S 1260 590, 1540 670"/>
+        <path class="stride-line" d="M-100 760 C 340 680, 560 820, 880 720 S 1300 660, 1540 730"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero__inner">
+    <div class="hero__eyebrow" data-fade>
+      <span class="dot"></span>
+      <span>{{ event.city }} · {{ event.country }}</span>
+      <span class="sep">/</span>
+      <span>{{ event.start_at|date:"d F Y" }}</span>
+    </div>
+
+    <h1 class="hero__title">
+      <span class="line"><span class="split" data-split>LARI</span></span>
+      <span class="line"><span class="split split--outline" data-split>MELAMPAUI</span></span>
+      <span class="line"><span class="split" data-split>BATAS</span></span>
+    </h1>
+
+    <div class="hero__meta">
+      <p class="hero__sub" data-fade>{{ event.subheadline }}</p>
+      <div class="hero__actions" data-fade>
+        <a href="#daftar" class="btn btn--solid btn--lg" data-nav data-cursor="Daftar">
+          <span>Ambil slot kamu</span>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#rute" class="btn btn--ghost btn--lg" data-nav data-cursor="Lihat">
+          <span>Telusuri rute</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- COUNTDOWN -->
+    <div class="countdown" id="countdown" data-start="{{ event.start_iso }}" data-fade>
+      <div class="countdown__label">Menuju garis start</div>
+      <div class="countdown__grid">
+        <div class="cd"><b id="cdDays">--</b><i>Hari</i></div>
+        <div class="cd"><b id="cdHours">--</b><i>Jam</i></div>
+        <div class="cd"><b id="cdMins">--</b><i>Menit</i></div>
+        <div class="cd cd--live"><b id="cdSecs">--</b><i>Detik</i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__scroll" aria-hidden="true">
+    <span>SCROLL</span>
+    <div class="hero__scrollline"><i></i></div>
+  </div>
+</section>
+
+<!-- ══════════════════ TICKER ══════════════════ -->
+<div class="ticker" data-marquee aria-hidden="true">
+  <div class="ticker__track" data-marquee-track>
+    {% for i in "123456" %}
+    <span class="ticker__item">42.195 KM</span><span class="ticker__star">✦</span>
+    <span class="ticker__item ticker__item--out">{{ event.city|upper }} {{ event.edition }}</span><span class="ticker__star">✦</span>
+    <span class="ticker__item">ROAD TO THE FINISH</span><span class="ticker__star">✦</span>
+    <span class="ticker__item ticker__item--out">SATU DETAK, SATU LANGKAH</span><span class="ticker__star">✦</span>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- ══════════════════ STATS ══════════════════ -->
+<section class="stats" id="stats">
+  <div class="wrap">
+    <div class="stats__grid">
+      {% for s in stats %}
+      <div class="stat" data-reveal>
+        <b class="stat__num" data-count="{{ s.value }}" data-suffix="{{ s.suffix }}">0</b>
+        <span class="stat__label">{{ s.label }}</span>
+        <span class="stat__note">{{ s.note }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ KATEGORI (pinned horizontal) ══════════════════ -->
+<section class="cats" id="kategori">
+  <div class="cats__head wrap">
+    <div class="sec-label" data-reveal><span class="dot"></span> 01 — Kategori</div>
+    <h2 class="sec-title" data-lines>
+      Pilih jarakmu.<br>
+      <em>Selebihnya urusan kaki.</em>
+    </h2>
+    <p class="sec-desc" data-reveal>
+      Empat kategori berstandar internasional dengan chip timing, water station tiap 2,5 km,
+      dan medical support penuh di sepanjang jalur.
+      <b>{{ slots_left|floatformat:0 }} slot</b> masih tersedia dari total kuota.
+    </p>
+  </div>
+
+  <div class="cats__pin" id="catsPin">
+    <div class="cats__track" id="catsTrack">
+      {% for c in categories %}
+      <article class="cat" style="--accent: {{ c.accent }}" data-cursor="Detail" data-tilt>
+        <div class="cat__index">0{{ forloop.counter }}</div>
+        <div class="cat__top">
+          <h3 class="cat__name">{{ c.name }}</h3>
+          <div class="cat__dist">{{ c.distance_km|floatformat:"-3" }}<small>KM</small></div>
+        </div>
+        <p class="cat__tag">{{ c.tagline }}</p>
+        <p class="cat__desc">{{ c.description }}</p>
+
+        <dl class="cat__specs">
+          <div><dt>Elevasi</dt><dd>+{{ c.elevation_gain }} m</dd></div>
+          <div><dt>Cut off</dt><dd>{{ c.cut_off_hours|floatformat:"-1" }} jam</dd></div>
+          <div><dt>Kuota</dt><dd>{{ c.slots }}</dd></div>
+        </dl>
+
+        <div class="cat__fill">
+          <div class="cat__fillbar"><span data-fill="{{ c.fill_percent }}"></span></div>
+          <div class="cat__fillmeta">
+            <span>{{ c.fill_percent }}% terisi</span>
+            <span>{{ c.slots_left }} sisa</span>
+          </div>
+        </div>
+
+        <div class="cat__foot">
+          <div class="cat__price">{{ c.price_display }}</div>
+          <a href="#daftar" class="cat__cta" data-nav aria-label="Daftar {{ c.name }}">
+            <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </article>
+      {% endfor %}
+
+      <article class="cat cat--end" data-cursor="Daftar">
+        <h3>Belum yakin<br>jarak mana?</h3>
+        <p>Tim kami bantu pilih kategori sesuai jam latihan mingguan dan target waktumu.</p>
+        <a href="#daftar" class="btn btn--solid" data-nav><span>Konsultasi gratis</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ RUTE (pinned SVG draw) ══════════════════ -->
+<section class="route" id="rute">
+  <div class="route__pin" id="routePin">
+    <div class="wrap route__layout">
+      <div class="route__side">
+        <div class="sec-label"><span class="dot"></span> 02 — Rute</div>
+        <h2 class="sec-title">Tujuh titik<br><em>yang mengubah</em><br>segalanya.</h2>
+        <p class="sec-desc">
+          Gulir untuk menyusuri jalur resmi {{ event.name|title }} — dari flag off di GBK
+          hingga terowongan atlet menuju lintasan finish.
+        </p>
+        <div class="route__readout">
+          <div class="route__km"><b id="routeKm">0.0</b><span>KM</span></div>
+          <div class="route__info">
+            <h4 id="routeName">Start — Gerbang Utama GBK</h4>
+            <p id="routeDetail">Flag off pukul 05.00 WIB.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="route__canvas">
+        <svg viewBox="0 0 520 620" class="route__svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ff4d19"/>
+              <stop offset="55%" stop-color="#c8ff2e"/>
+              <stop offset="100%" stop-color="#25e5d0"/>
+            </linearGradient>
+          </defs>
+          <path id="routeGhost" class="route__ghost"
+                d="M70 40 C 70 140, 430 130, 430 220 S 80 300, 80 380 S 440 450, 430 520 C 424 566, 300 580, 240 585"/>
+          <path id="routePath" class="route__line"
+                d="M70 40 C 70 140, 430 130, 430 220 S 80 300, 80 380 S 440 450, 430 520 C 424 566, 300 580, 240 585"/>
+          <circle id="routeDotMark" class="route__dot" r="9" cx="70" cy="40"/>
+        </svg>
+
+        <ol class="route__points">
+          {% for p in route_points %}
+          <li class="route__point{% if p.is_landmark %} is-landmark{% endif %}"
+              data-route-point data-km="{{ p.km_mark|floatformat:'-1' }}"
+              data-name="{{ p.name }}" data-detail="{{ p.detail }}">
+            <span class="route__pointkm">KM {{ p.km_mark|floatformat:"-1" }}</span>
+            <span class="route__pointname">{{ p.name }}</span>
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ ATLET ══════════════════ -->
+<section class="pack" id="atlet">
+  <div class="wrap">
+    <div class="pack__head">
+      <div class="sec-label" data-reveal><span class="dot"></span> 03 — The Pack</div>
+      <h2 class="sec-title" data-lines>Mereka yang<br><em>memimpin barisan.</em></h2>
+    </div>
+
+    <div class="pack__grid">
+      {% for a in athletes %}
+      <article class="ath" style="--accent: {{ a.accent }}" data-reveal data-tilt data-cursor="{{ a.country_code }}">
+        <div class="ath__glow" aria-hidden="true"></div>
+        <div class="ath__top">
+          <div class="ath__avatar" aria-hidden="true">{{ a.initials }}</div>
+          <div class="ath__flagline">
+            <span class="ath__code">{{ a.country_code }}</span>
+            <span class="ath__country">{{ a.country }}</span>
+          </div>
+        </div>
+        <h3 class="ath__name">{{ a.name }}</h3>
+        <div class="ath__disc">{{ a.discipline }}</div>
+        <blockquote class="ath__quote">“{{ a.quote }}”</blockquote>
+        <div class="ath__pb">
+          <span>Personal Best</span>
+          <b>{{ a.personal_best }}</b>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ AGENDA ══════════════════ -->
+<section class="sched" id="agenda">
+  <div class="wrap">
+    <div class="sched__head">
+      <div class="sec-label" data-reveal><span class="dot"></span> 04 — Race Weekend</div>
+      <h2 class="sec-title" data-lines>Tiga hari.<br><em>Satu momen puncak.</em></h2>
+    </div>
+
+    <ol class="timeline">
+      <li class="timeline__rail" aria-hidden="true"><span id="timelineFill"></span></li>
+      {% for s in schedule %}
+      <li class="tl" data-reveal>
+        <div class="tl__marker" aria-hidden="true"></div>
+        <div class="tl__time">
+          <span class="tl__day">{{ s.day_label }}</span>
+          <b class="tl__hour">{{ s.time_label }}</b>
+        </div>
+        <div class="tl__body">
+          <h3>{{ s.title }}</h3>
+          <p class="tl__loc">{{ s.location }}</p>
+          <p class="tl__desc">{{ s.description }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<!-- ══════════════════ SPONSOR MARQUEE ══════════════════ -->
+<section class="sponsors" aria-label="Sponsor">
+  <div class="sponsors__line" data-marquee data-marquee-dir="-1">
+    <div class="sponsors__track" data-marquee-track>
+      {% for i in "1234" %}{% for sp in sponsors %}
+      <span class="sponsors__item">{{ sp.name }}<em>{{ sp.tier }}</em></span>
+      {% endfor %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ CTA / DAFTAR ══════════════════ -->
+<section class="cta" id="daftar">
+  <div class="cta__bg" aria-hidden="true">
+    <div class="cta__glow" data-parallax="0.2"></div>
+  </div>
+  <div class="wrap cta__inner">
+    <div class="sec-label" data-reveal><span class="dot"></span> 05 — Pendaftaran</div>
+    <h2 class="cta__title" data-lines>
+      Garis start<br><em>menunggu.</em>
+    </h2>
+    <p class="cta__desc" data-reveal>
+      Kuota terisi <b>{{ fill_percent }}%</b>. Amankan slot sekarang — harga early bird
+      berlaku sampai kuota kategori habis.
+    </p>
+
+    <form class="cta__form" data-reveal onsubmit="return false;">
+      <div class="field">
+        <label for="fname">Nama lengkap</label>
+        <input id="fname" name="fname" type="text" placeholder="Nama sesuai identitas" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="femail">Email</label>
+        <input id="femail" name="femail" type="email" placeholder="nama@email.com" autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="fcat">Kategori</label>
+        <select id="fcat" name="fcat">
+          {% for c in categories %}
+          <option value="{{ c.pk }}">{{ c.name }} — {{ c.price_display }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button type="submit" class="btn btn--solid btn--lg btn--block" data-cursor="Kirim">
+        <span>Kunci slot saya</span>
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <p class="cta__note">Demo front-end — form belum terhubung ke backend pembayaran.</p>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+{% block footer %}
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__big" data-lines>{{ event.name }}<em>{{ event.edition }}</em></div>
+    <div class="foot__grid">
+      <div>
+        <h4>Kontak</h4>
+        <p>halo@pulsemarathon.id<br>+62 21 5000 0000</p>
+      </div>
+      <div>
+        <h4>Lokasi</h4>
+        <p>Gelora Bung Karno<br>{{ event.city }}, {{ event.country }}</p>
+      </div>
+      <div>
+        <h4>Race Day</h4>
+        <p>{{ event.start_at|date:"l, d F Y" }}<br>Flag off {{ event.start_at|date:"H:i" }} WIB</p>
+      </div>
+      <div>
+        <h4>Ikuti</h4>
+        <p>Instagram · Strava<br>YouTube · TikTok</p>
+      </div>
+    </div>
+    <div class="foot__bar">
+      <span>© {% now "Y" %} {{ event.name|title }}. Dibangun dengan Django + GSAP.</span>
+      <button class="foot__top" id="toTop" data-cursor="Top">Kembali ke atas ↑</button>
+    </div>
+  </div>
+</footer>
+{% endblock %}
